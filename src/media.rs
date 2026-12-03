@@ -247,7 +247,10 @@ mod tests {
 			pick(&mut auto, &[("brave", "Playing"), ("cider", "Playing")]),
 			"cider"
 		);
-		assert_eq!(pick(&mut auto, &[("brave", "Playing"), ("cider", "Playing")]), "cider");
+		assert_eq!(
+			pick(&mut auto, &[("brave", "Playing"), ("cider", "Playing")]),
+			"cider"
+		);
 		// Cider quits: fall back to what is playing.
 		assert_eq!(pick(&mut auto, &[("brave", "Playing")]), "brave");
 		assert!(auto.choose(&[]).is_none());
