@@ -135,7 +135,10 @@ mod tests {
 		);
 		tokio::fs::write(&path, b"not an image").await.unwrap();
 		// A failed refresh of the same track keeps the cover it had.
-		assert_eq!(cache.get("strawberry", "track1", &source).await.unwrap(), image);
+		assert_eq!(
+			cache.get("strawberry", "track1", &source).await.unwrap(),
+			image
+		);
 		assert!(cache.get("strawberry", "track2", "").await.is_none());
 		tokio::fs::remove_file(&path).await.unwrap();
 		assert!(cache.get("strawberry", "track3", &source).await.is_none());
