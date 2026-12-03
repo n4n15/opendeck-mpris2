@@ -23,7 +23,8 @@ pub struct Settings {
 static SETTINGS: LazyLock<RwLock<HashMap<String, Settings>>> = LazyLock::new(Default::default);
 /// Buttons whose image must be sent again even if the player state didn't change: OpenDeck
 /// redraws a reappearing button (page/profile switch, device reconnect) from its stored state.
-static REDRAW: LazyLock<std::sync::Mutex<std::collections::HashSet<String>>> = LazyLock::new(Default::default);
+static REDRAW: LazyLock<std::sync::Mutex<std::collections::HashSet<String>>> =
+	LazyLock::new(Default::default);
 pub static REDRAW_ALL: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 /// How long to keep showing the last good state when the player doesn't answer.
 const GRACE: Duration = Duration::from_secs(10);
