@@ -199,7 +199,7 @@ AI-generated or AI-assisted output was reviewed and tested by the project owner 
 
 # Credits
 
-This project was derived from **OpenAction MPRIS 1.4.0** by nekename / Aman Khanna and modifies its behavior to provide explicit MPRIS2 player selection, shared player settings, artwork handling, and other OpenDeck-focused functionality.
+This project is based on [**opendeck-mpris2**](https://github.com/cooldead/opendeck-mpris2), which is itself derived from **OpenAction MPRIS 1.4.0** by nekename / Aman Khanna. It builds on that work with explicit MPRIS2 player selection, shared player settings, artwork handling, and other OpenDeck-focused functionality.
 
 Current button icons were supplied by the project owner.
 
