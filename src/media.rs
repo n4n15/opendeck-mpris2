@@ -86,7 +86,8 @@ pub struct Auto {
 	current: Option<String>,
 	seen: std::collections::HashMap<String, String>,
 }
-static AUTO: std::sync::LazyLock<std::sync::Mutex<Auto>> = std::sync::LazyLock::new(Default::default);
+static AUTO: std::sync::LazyLock<std::sync::Mutex<Auto>> =
+	std::sync::LazyLock::new(Default::default);
 
 impl Auto {
 	pub fn choose(&mut self, statuses: &[(String, String)]) -> Option<String> {
@@ -103,7 +104,11 @@ impl Auto {
 		let current_playing = current
 			.as_ref()
 			.is_some_and(|c| statuses.iter().any(|(n, s)| n == c && s == "Playing"));
-		let any_playing = statuses.iter().filter(playing).map(|(n, _)| n).min_by_key(|n| rank(n));
+		let any_playing = statuses
+			.iter()
+			.filter(playing)
+			.map(|(n, _)| n)
+			.min_by_key(|n| rank(n));
 		let choice = if let Some(n) = started {
 			Some(n.clone())
 		} else if current_playing {
@@ -113,7 +118,11 @@ impl Auto {
 		} else if current.is_some() {
 			current
 		} else {
-			statuses.iter().map(|(n, _)| n).min_by_key(|n| rank(n)).cloned()
+			statuses
+				.iter()
+				.map(|(n, _)| n)
+				.min_by_key(|n| rank(n))
+				.cloned()
 		};
 		self.seen = statuses.iter().cloned().collect();
 		self.current = choice.clone();
@@ -128,7 +137,6 @@ pub fn next_repeat(current: &str) -> &'static str {
 		_ => "None",
 	}
 }
-
 
 pub async fn adjust_volume(proxy: &Proxy<'_>, ticks: i16) -> Result<f64> {
 	let current: f64 = proxy.get_property("Volume").await?;
@@ -216,14 +224,29 @@ mod tests {
 	fn auto_stays_on_a_paused_player_instead_of_jumping_to_an_idle_one() {
 		let mut auto = Auto::default();
 		let pick = |a: &mut Auto, l: &[(&str, &str)]| a.choose(&st(l)).unwrap().replace(PREFIX, "");
-		assert_eq!(pick(&mut auto, &[("brave", "Paused"), ("cider", "Playing")]), "cider");
+		assert_eq!(
+			pick(&mut auto, &[("brave", "Paused"), ("cider", "Playing")]),
+			"cider"
+		);
 		// Cider pauses in the background: keep showing Cider, not the alphabetically first Brave.
-		assert_eq!(pick(&mut auto, &[("brave", "Paused"), ("cider", "Paused")]), "cider");
-		assert_eq!(pick(&mut auto, &[("brave", "Stopped"), ("cider", "Paused")]), "cider");
+		assert_eq!(
+			pick(&mut auto, &[("brave", "Paused"), ("cider", "Paused")]),
+			"cider"
+		);
+		assert_eq!(
+			pick(&mut auto, &[("brave", "Stopped"), ("cider", "Paused")]),
+			"cider"
+		);
 		// Something else starts playing: follow it.
-		assert_eq!(pick(&mut auto, &[("brave", "Playing"), ("cider", "Paused")]), "brave");
+		assert_eq!(
+			pick(&mut auto, &[("brave", "Playing"), ("cider", "Paused")]),
+			"brave"
+		);
 		// Cider starts again while Brave still plays: the newest one wins.
-		assert_eq!(pick(&mut auto, &[("brave", "Playing"), ("cider", "Playing")]), "cider");
+		assert_eq!(
+			pick(&mut auto, &[("brave", "Playing"), ("cider", "Playing")]),
+			"cider"
+		);
 		assert_eq!(pick(&mut auto, &[("brave", "Playing"), ("cider", "Playing")]), "cider");
 		// Cider quits: fall back to what is playing.
 		assert_eq!(pick(&mut auto, &[("brave", "Playing")]), "brave");
@@ -233,12 +256,14 @@ mod tests {
 	fn auto_first_choice_prefers_playing_then_strawberry() {
 		let mut auto = Auto::default();
 		assert_eq!(
-			auto.choose(&st(&[("a", "Paused"), ("strawberry", "Paused")])).unwrap(),
+			auto.choose(&st(&[("a", "Paused"), ("strawberry", "Paused")]))
+				.unwrap(),
 			format!("{PREFIX}strawberry")
 		);
 		let mut auto = Auto::default();
 		assert_eq!(
-			auto.choose(&st(&[("a", "Paused"), ("z", "Playing")])).unwrap(),
+			auto.choose(&st(&[("a", "Paused"), ("z", "Playing")]))
+				.unwrap(),
 			format!("{PREFIX}z")
 		);
 	}
