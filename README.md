@@ -50,7 +50,7 @@ Add the **Volume Dial** action to one of the Stream Deck + encoders. Turn clockw
 
 ## Recommended: install the release package
 
-1. Open the [latest GitHub release](https://github.com/cooldead/opendeck-mpris2/releases/latest).
+1. Open the [latest GitHub release](https://github.com/n4n15/opendeck-mpris2/releases/latest).
 2. Download the `.streamDeckPlugin` file for your system.
 3. Open **OpenDeck**.
 4. Import/install the downloaded `.streamDeckPlugin` file using OpenDeck's plugin import feature.
