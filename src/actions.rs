@@ -64,7 +64,6 @@ media_action!(VolumeDownAction, "volumedown");
 
 media_action!(ArtworkAction, "artwork");
 
-
 pub struct VolumeDialAction;
 
 #[async_trait]
@@ -74,7 +73,9 @@ impl Action for VolumeDialAction {
 
 	async fn will_appear(&self, instance: &Instance, settings: &Settings) -> OpenActionResult<()> {
 		if instance.controller == "Encoder"
-			&& let Err(error) = instance.set_feedback_layout("layouts/volume.json".to_owned()).await
+			&& let Err(error) = instance
+				.set_feedback_layout("layouts/volume.json".to_owned())
+				.await
 		{
 			log::warn!("Failed to set volume dial feedback layout: {error}");
 		}
@@ -82,7 +83,11 @@ impl Action for VolumeDialAction {
 		Ok(())
 	}
 
-	async fn did_receive_settings(&self, instance: &Instance, settings: &Settings) -> OpenActionResult<()> {
+	async fn did_receive_settings(
+		&self,
+		instance: &Instance,
+		settings: &Settings,
+	) -> OpenActionResult<()> {
 		remember(instance, settings).await;
 		Ok(())
 	}
